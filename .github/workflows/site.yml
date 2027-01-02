@@ -1,0 +1,53 @@
+# Le site lebureauducoach.fr et la version téléphone suivent toutes seules.
+# - Une version est publiée : le téléphone préparé (branche « pret ») et les liens passent à cette version.
+# - site/ change sur main : le site est remis en ligne tel quel.
+# - Rattrapage à la main : envoyer la branche suivre/0.3.17 (même contenu que « pret »).
+name: Site et téléphone
+on:
+  release: { types: [published] }
+  push:
+    branches: [main, 'suivre/**']
+    paths: ['site/**', 'pret/**']
+permissions: { contents: write }
+concurrency: { group: site, cancel-in-progress: false }
+jobs:
+  site:
+    if: github.event_name != 'release' || !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { ref: main }
+      - name: Passer à la nouvelle version
+        if: github.event_name == 'release' || github.ref_name != 'main'
+        env: { TAG: "${{ github.event.release.tag_name }}", BRANCHE: "${{ github.ref_name }}", EVT: "${{ github.event_name }}", GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if [ "$EVT" = release ]; then v=${TAG#v}; b=pret; else v=${BRANCHE#suivre/}; b=$BRANCHE; fi
+          git fetch -q --depth 1 origin "$b" && git archive FETCH_HEAD pret | tar -x -C "$RUNNER_TEMP"
+          bash outils/suivre.sh "$v" "$RUNNER_TEMP/pret"
+          # les 3 fichiers doivent être publiés avant que le site les propose
+          gh release view "v$v" -R "$GITHUB_REPOSITORY" --json assets,isDraft -q 'if .isDraft then "brouillon" else .assets[].name end' > "$RUNNER_TEMP/fichiers"
+          for f in "Windows-$v.exe" "Mac-$v.zip" "Mac-macOS-11-et-plus-$v.zip"; do grep -qx "Bureau-du-Coach-$f" "$RUNNER_TEMP/fichiers" || { echo "::error::Pas publié : $f"; exit 1; }; done
+          echo "V=$v" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22 }
+      - name: Mettre en ligne
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}", WRANGLER_SEND_METRICS: "false" }
+        run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::La clé CLOUDFLARE_API_TOKEN manque"; exit 1; }
+          npx --yes wrangler@4.177.0 deploy
+      - name: Garder une trace
+        if: env.V
+        run: |
+          git config user.name "site" && git config user.email "site@users.noreply.github.com"
+          git add -A site && { git diff --cached --quiet || git commit -qm "Site et téléphone : $V"; } && git push -q origin HEAD:main
+      - name: Vérifier en ligne
+        run: |
+          for i in $(seq 20); do
+            sleep 15; ok=1
+            for f in appli/js/app.js appli/js/config.js appli/sw.js robot/robot.js; do curl -fsS "https://lebureauducoach.fr/$f?$RANDOM" | cmp -s - "site/$f" || ok=0; done
+            l=$(grep -oE 'releases/download/v[0-9.]+/Bureau-du-Coach-Windows' site/installer/index.html)
+            curl -fsS "https://lebureauducoach.fr/installer/?$RANDOM" | grep -q "$l" || ok=0
+            [ $ok = 1 ] && { echo "En ligne et identique."; exit 0; }
+          done
+          echo "::error::Le site en ligne n’est pas celui attendu"; exit 1

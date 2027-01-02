@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Tester la bêta du Bureau du Coach</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="icon" href="/img/icone.svg">
+<style>
+@font-face{font-family:Anton;src:url(/polices/anton.woff2);font-display:swap}
+@font-face{font-family:Feutre;src:url(/polices/feutre.woff2);font-display:swap}
+@font-face{font-family:Barlow;font-weight:500;src:url(/polices/barlow-500.woff2);font-display:swap}
+@font-face{font-family:Barlow;font-weight:700;src:url(/polices/barlow-700.woff2);font-display:swap}
+:root{color-scheme:light;--j:#FFC926;--n:#151515;--v:#17713A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--j);color:var(--n);font:500 18px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2{font:400 1em/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0;text-wrap:balance}
+.f{font:400 1em/1.1 Feutre,cursive;display:inline-block;transform:rotate(-2.5deg)}
+.w{max-width:760px;margin:auto;padding:20px max(20px,4vw) 56px}
+.haut{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700}
+.haut b{font:400 25px/1 Anton,Impact,sans-serif;text-transform:uppercase}.haut b i{font:400 22px/1 Feutre,cursive;text-transform:none}
+.haut span{border:2px solid;border-radius:99px;padding:5px 14px;font-size:15px;white-space:nowrap}
+h1{font-size:clamp(42px,8vw,72px);margin-top:clamp(26px,5vw,44px)}h1+.f{font-size:clamp(28px,5vw,44px);margin-top:8px}
+.carte{background:#fff;border:4px solid var(--n);border-radius:18px;padding:clamp(20px,4vw,34px);margin-top:28px}
+h2{font-size:28px}ul{list-style:none;margin:16px 0 0;padding:0}li{padding:11px 0 11px 34px;border-top:2px solid #1515151f;position:relative}li:first-child{border-top:0}
+li:before{content:"✔";position:absolute;left:4px;color:var(--v);font-weight:700}
+.go{display:block;width:100%;min-height:66px;margin-top:22px;border:4px solid var(--n);border-radius:14px;background:var(--n);color:#fff;font:700 21px/1.25 Barlow,Arial,sans-serif;cursor:pointer;text-align:center;text-decoration:none;padding:16px}
+.go[disabled]{opacity:.6;cursor:default}:focus-visible{outline:3px solid var(--v);outline-offset:3px}[hidden]{display:none!important}
+.haut b{min-width:max-content}@media(max-width:360px){.haut{flex-wrap:wrap}}.err{font-weight:700;color:#A3241B;margin:16px 0 0}p{margin:14px 0 0}a{color:inherit}
+</style></head><body><main class="w">
+<div class="haut"><b>Le Bureau <i class="f">du Coach</i></b><span>Version bêta</span></div>
+<div id="avant"><h1>Teste l’appli</h1><div class="f">avant tout le monde.</div>
+<section class="carte"><h2>Avant de dire oui</h2><ul>
+<li><b>C’est gratuit</b> pendant la bêta, et tu gardes ensuite ton compte et ton travail.</li>
+<li><b>Il te faut un ordinateur</b>, Windows ou Mac. Sur ton téléphone, c’est seulement un onglet à poser sur ton écran d’accueil, pour le bord du terrain. Cette version n’est pas encore parfaitement au point.</li>
+<li><b>Il peut rester des bugs.</b> Garde une copie de ce qui compte pour toi, et dis-nous ce qui coince.</li>
+<li><b>Ton club doit être d’accord</b> avant que tu ajoutes tes joueurs.</li>
+<li><b>Rien de médical</b>, et pas de photo sans l’accord écrit des deux parents.</li></ul>
+<p class="err" id="err" role="alert" hidden></p>
+<button class="go" id="oui" type="button">Je veux tester</button></section></div>
+<div id="apres" tabindex="-1" hidden><h1>C’est débloqué.</h1><div class="f">Bienvenue, coach !</div>
+<section class="carte"><h2>La suite</h2><p>Tu reçois un mail avec la marche à suivre. Regarde aussi dans tes indésirables.</p><p>Entre dans l’appli avec <b>l’adresse qui a reçu ton mail</b> : c’est la seule qui ouvre ton accès.</p>
+<a class="go" href="/installer/">Installer l’appli maintenant</a></section></div>
+<div id="sans" hidden><h1>Ouvre ton mail</h1>
+<section class="carte"><p style="margin:0">Cette page marche avec l’adresse complète écrite dans le mail que tu as reçu. Copie-la en entier, jusqu’au dernier caractère.</p><p>Pas encore de mail ? Laisse ton adresse sur <a href="/">lebureauducoach.fr</a>.</p><p>Ça bloque toujours ? Écris à contact@lebureauducoach.fr.</p></section></div>
+<p style="font-size:15px;text-align:center"><a href="/confidentialite/">Confidentialité</a> · <a href="/#ment">Mentions légales</a></p></main><script>
+/* Le « oui » du coach : serveur/beta/2-mails-automatiques.sql, dire_oui_beta. Clé publique. Le code est après le #, il n'est donc jamais envoyé à l'hébergeur. */
+{const q=i=>document.getElementById(i),code=()=>location.hash.slice(1).trim().toLowerCase(),vu=i=>{for(const x of['avant','apres','sans'])q(x).hidden=x!==i};
+const ouvrir=()=>{q('err').hidden=true;vu(/^[0-9a-f]{32}$/.test(code())?'avant':'sans')};ouvrir();addEventListener('hashchange',ouvrir);
+const rate=t=>{const b=q('oui');b.disabled=false;b.textContent='Je veux tester';q('err').textContent=t;q('err').hidden=false};
+q('oui').onclick=async()=>{const b=q('oui');b.disabled=true;b.textContent='Un instant…';q('err').hidden=true;let r;
+ try{const x=await fetch('https://rrnlciitzspisdgoccdx.supabase.co/rest/v1/rpc/dire_oui_beta',{method:'POST',headers:{apikey:'sb_publishable_iwqoDeJo1G0YwTGnyzrAew_m63zn-pu','Content-Type':'application/json'},body:JSON.stringify({p_code:code()}),signal:AbortSignal.timeout?.(15000)});if(!x.ok)throw 0;r=await x.json()}catch(_){return rate('Ça n’a pas marché. Vérifie ta connexion et réessaie.')}
+ if(r==='ok'){vu('apres');q('apres').focus();scrollTo(0,0)}else{rate('');vu('sans')}}}
+</script></body></html>

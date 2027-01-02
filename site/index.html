@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Le Bureau du Coach : l’appli des coachs de foot</title>
+<meta name="description" content="L’appli des coachs de foot. Séances, matchs, causeries et suivi de chaque joueur : tout au même endroit, fini les fichiers éparpillés.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://lebureauducoach.fr/">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://lebureauducoach.fr/">
+<meta property="og:title" content="Le Bureau du Coach"><meta property="og:description" content="Toute ta saison au même endroit, joueur par joueur. Laisse ton mail, et teste la version bêta.">
+<meta property="og:image" content="https://lebureauducoach.fr/img/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone-48.png" sizes="48x48"><link rel="icon" href="img/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icone-180.png">
+<style>
+@font-face{font-family:Anton;src:url(polices/anton.woff2);font-display:swap}
+@font-face{font-family:Feutre;src:url(polices/feutre.woff2);font-display:swap}
+@font-face{font-family:Barlow;font-weight:500;src:url(polices/barlow-500.woff2);font-display:swap}
+@font-face{font-family:Barlow;font-weight:700;src:url(polices/barlow-700.woff2);font-display:swap}
+@font-face{font-family:AntonR;src:local(Arial);size-adjust:69.7%}@font-face{font-family:FeutreR;src:local(Arial);size-adjust:119.8%}@font-face{font-family:BarlowR;src:local(Arial);size-adjust:96.9%}
+:root{color-scheme:light;--j:#FFC926;--n:#151515;--v:#17713A}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--j);color:var(--n);font:500 18px/1.5 Barlow,BarlowR,Arial,sans-serif;overflow-x:clip}
+h1,h2{font:400 1em/1.1 Anton,AntonR,Impact,sans-serif;text-transform:uppercase;margin:0;text-wrap:balance}
+.f{font:400 1em/1.1 Feutre,FeutreR,cursive;display:inline-block;transform:rotate(-2.5deg)}
+.b{padding:clamp(44px,7vw,96px) max(20px,5vw)}.w{max-width:1180px;margin:auto}
+a{color:inherit}img,video{display:block;max-width:100%;height:auto}:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style><noscript><style>form{display:none}dialog:target{display:block}</style></noscript><style>
+.ap16{display:none}.beta-fini .bt16{display:none!important}.beta-fini .ap16{display:inline}
+.bandeau{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;background:#151515;color:#fff;padding:10px 16px;text-align:center;font:700 18px/1.3 Barlow,Arial,sans-serif;border-bottom:4px solid #FFC926}
+.bandeau b{color:#FFC926}.bandeau a,.a16{display:inline-block;background:#FFC926;color:#151515;border-radius:99px;padding:8px 20px;text-decoration:none;font-weight:700;white-space:nowrap}
+.e16{list-style:none;margin:14px 0 6px;padding:0;display:grid;gap:8px;counter-reset:e;text-align:left}.e16 li{counter-increment:e;display:flex;gap:10px;align-items:center;font-weight:700;font-size:17px;line-height:1.3}
+.e16 li::before{content:counter(e);flex:none;width:28px;height:28px;border-radius:50%;background:#151515;color:#FFC926;display:grid;place-items:center;font-size:15px}
+.c16{max-width:760px;margin:28px auto 0;background:#fff;color:#151515;border:4px solid #FFC926;border-radius:20px;padding:20px 22px;display:grid;gap:12px;justify-items:center;text-align:center}
+.c16 strong{font:400 clamp(26px,3.4vw,36px)/1.2 Anton,Impact,sans-serif;text-transform:uppercase}.c16 .a16{background:#151515;color:#fff;padding:12px 26px}
+@media(max-width:600px){.bandeau{flex-wrap:nowrap;justify-content:space-between;font-size:14px;padding:8px 12px;gap:10px;text-align:left}.bandeau a{flex:none;padding:7px 14px}}
+</style><script src="/beta-visible.js"></script></head><body>
+
+<style>
+.hero{padding-top:20px;overflow:hidden}
+.haut{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700}
+.haut b{font:400 25px/1 Anton,AntonR,Impact,sans-serif;text-transform:uppercase}.haut b i{font:400 22px/1 Feutre,FeutreR,cursive;text-transform:none}
+.haut span{flex:none;border:2px solid;border-radius:99px;padding:5px 14px;font-size:15px;white-space:nowrap}
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,60px);align-items:center;padding-top:clamp(24px,4vw,52px)}
+h1{font-size:clamp(50px,6.7vw,92px);line-height:1.24}h1+.f{font-size:clamp(33px,4.2vw,57px);margin-top:10px;position:relative}
+.trait{position:absolute;left:30%;top:88%;width:70%;overflow:visible}.trait path{stroke-dasharray:1;animation:t .7s .4s both}@keyframes t{from{stroke-dashoffset:1}}
+h1+.f{white-space:nowrap}@media(max-width:360px){h1+.f{font-size:31px}}
+.intro{max-width:31em;margin:30px 0 22px;font-size:20px}
+form{max-width:520px}form>div{display:flex;gap:8px;background:#fff;border:3px solid var(--n);border-radius:14px;padding:6px}
+label{display:block;font-weight:700;margin-bottom:8px}
+input{flex:1;border:0;background:none;font:500 18px Barlow,Arial,sans-serif;color:var(--n);padding:0 12px;min-height:50px;outline-offset:-2px}
+button{font:700 18px Barlow,Arial,sans-serif;min-height:50px;border:0;border-radius:9px;background:var(--n);color:#fff;padding:0 22px;cursor:pointer}button:hover{background:#333}
+.pt{font-size:15px;line-height:1.4;margin:10px 0 0}.err{font-weight:700;color:#9c1c0c}
+.ok{font-weight:700;font-size:21px;margin:0 0 6px}
+.sc{position:relative;aspect-ratio:1/1.1;pointer-events:none}.sc>*{position:absolute}
+.bu{width:86%;left:7%;bottom:0}
+.tab{width:58%;left:19%;top:1%;transform:rotate(-3deg);background:var(--n);border-radius:22px;padding:11px;box-shadow:0 0 0 3px #fff,0 0 0 7px var(--n)}.tab video{width:100%;border-radius:12px;aspect-ratio:1020/876}
+.pa{width:19%;background:#fff;border:4px solid var(--n);padding:7px 9px 10px;font:700 clamp(10px,1.1vw,15px)/1.15 Barlow,Arial,sans-serif;animation:vole 5s ease-in-out infinite alternate}
+.pa svg{display:block;width:100%;margin-top:6px}@keyframes vole{from{transform:rotate(var(--r)) translateY(0)}to{transform:rotate(calc(var(--r) + 7deg)) translateY(-16px)}}
+@media(max-width:820px){.g{grid-template-columns:minmax(0,1fr)}.sc{max-width:520px;width:100%;margin:12px auto 0}.intro{font-size:18px;margin:24px 0 18px}}
+@media(max-width:430px){form>div{flex-direction:column}}
+</style>
+<div class="bandeau bt16"><span><b>Bêta ouverte jusqu’au 16&nbsp;janvier</b> : laisse ton mail pour y accéder</span><a href="#mail-haut">J’y accède</a></div><header class="b hero"><div class="w">
+<div class="haut"><b>Le Bureau <i class="f">du Coach</i></b><div class="dr"><span>Version bêta</span><a class="off" href="acheter/">Les offres</a></div></div>
+<div class="g"><div>
+<h1>Toute ta saison, au même endroit</h1><div class="f">joueur par joueur.<svg class="trait" viewBox="0 0 280 28"><path pathLength="1" d="M0 16C80 4 180 0 276 6C210 10 130 16 66 26" fill="none" stroke="#151515" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<p class="intro">Tu prépares tes séances, tu gères tes matchs, tu suis chaque joueur. Seul ou à deux avec ton adjoint, sur la même équipe. Fini les fichiers éparpillés.</p>
+<noscript><p><b>Pour t’inscrire, écris à contact@lebureauducoach.fr</b></p></noscript><form data-f="haut" novalidate><label for="mail-haut"><span class="bt16">La bêta est ouverte : laisse ton mail</span><span class="ap16">Sois parmi les premiers à l’essayer</span></label><div><input id="mail-haut" type="email" autocomplete="email" inputmode="email" placeholder="ton@mail.fr" required><button><span class="bt16">Je veux la bêta</span><span class="ap16">Préviens-moi</span></button></div><ol class="e16 bt16"><li>Tu laisses ton mail</li><li>Tu reçois un mail</li><li>Tu cliques « Je veux tester » et tu installes l’appli sur ton ordinateur</li></ol><p class="pt">Inscription gratuite, sans engagement. Ton mail sert seulement à te donner des nouvelles du Bureau du Coach. Réservé aux éducateurs de 15 ans et plus. <a href="#conf" data-d="conf">Confidentialité</a></p></form>
+</div>
+<div class="sc" aria-hidden="true">
+<img class="bu" src="img/bureau.webp" alt="" width="1100" height="945">
+<div class="pa" style="--r:-13deg;left:-1%;top:27%"><span>feuille volante</span><svg viewBox="0 0 200 116" fill="none" stroke="#24489c" stroke-width="5" stroke-linecap="round"><path d="M6 6h188v104H6zM100 6v104M30 34l12 12m0-12l-12 12M60 70l12 12m0-12l-12 12M46 46c24 10 44 20 78 0"/><circle cx="156" cy="76" r="9"/></svg></div>
+<div class="pa" style="--r:9deg;right:0;top:20%;animation-delay:-2s"><span>séance_v7 FINAL</span><svg viewBox="0 0 200 100"><path d="M0 12h190M0 38h160M0 64h180M0 90h110" stroke="#c4c4c4" stroke-width="9"/></svg></div>
+<div class="tab"><video id="demo" poster="img/anim.jpg" autoplay muted loop playsinline></video></div>
+</div></div></div></header>
+
+<style>
+.d{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(26px,5vw,72px);align-items:center}.inv{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}.inv>div{order:2}
+h2{font-size:clamp(38px,4.8vw,64px)}h2+.f{font-size:clamp(25px,2.9vw,38px);margin:10px 0 0}
+.d p{font-size:19px;margin:24px 0 0;max-width:30em}.d ul{list-style:none;padding:0;margin:18px 0 0;font-weight:700}.d li{padding:11px 0;border-top:2px solid color-mix(in srgb,currentColor 22%,transparent)}
+.ec{width:100%;height:auto;border-radius:16px;border:4px solid var(--n)}
+.bl{background:#fff}.ve{background:var(--v);color:#fff}.no{background:var(--n);color:#fff}.no .ec{border-color:#fff}.no h2{color:var(--j)}
+@media(max-width:820px){.d,.inv{grid-template-columns:minmax(0,1fr)}.inv>div{order:0}}
+</style>
+<style>
+.av{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(20px,4vw,56px);margin:clamp(26px,4vw,46px) 0 0;padding:0;list-style:none}
+.av li{display:grid;grid-template-columns:minmax(0,.8fr) 30px minmax(0,1fr);gap:12px;align-items:center;border-top:2px solid #15151538;padding:15px 0;line-height:1.3}
+.av s{color:#444;text-decoration-thickness:1.5px;text-decoration-color:#d33}.av svg{width:28px}.av strong{font-size:19px}
+.tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:clamp(26px,3.4vw,42px) 0 0;padding:0;list-style:none}.tr li{background:var(--j);border:4px solid var(--n);border-radius:16px;padding:20px 22px 22px;line-height:1.4}.tr b{display:block;font:400 clamp(25px,2.3vw,31px)/1.12 Anton,AntonR,Impact,sans-serif;text-transform:uppercase;margin-bottom:8px}
+@media(max-width:820px){.tr{grid-template-columns:minmax(0,1fr);gap:12px}}
+.sem{margin-top:clamp(28px,4vw,48px)}
+.jo{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(26px,4vw,60px);align-items:center}.jo h2{font-size:clamp(42px,5.6vw,76px)}.jo p{font-size:19px;margin:24px 0 0;max-width:30em}
+.pile{position:relative;padding-bottom:15%}.pile img+img{position:absolute;width:47%;right:-2%;bottom:0;border:4px solid var(--j);border-radius:14px;transform:rotate(2deg)}
+.qu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:clamp(30px,4vw,50px) 0 0;padding:0;list-style:none}.qu li{border-top:4px solid var(--j);padding-top:12px;line-height:1.4}.qu b{display:block;font:400 25px/1.15 Anton,AntonR,Impact,sans-serif;text-transform:uppercase;margin-bottom:6px}
+.btn.dem{background:var(--n);color:#fff;margin:0 0 6px}.btn.dem:hover{background:#333}.vd{margin-top:38px;border-top:3px solid var(--n);padding-top:24px}.vd h3{font:400 30px/1.1 Anton,AntonR,Impact,sans-serif;text-transform:uppercase;margin:0 0 8px}.vd p{margin:0 0 16px;max-width:26em}.vd .pt{margin:8px 0 0}
+.btn{display:inline-block;margin-top:28px;background:var(--j);color:var(--n);font-weight:700;text-decoration:none;border-radius:10px;padding:14px 24px}
+@media(max-width:820px){.av,.jo{grid-template-columns:minmax(0,1fr)}.qu{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pile img+img{width:58%;right:0}.pile{padding-bottom:24%}}
+@media(max-width:480px){.av li{grid-template-columns:minmax(0,1fr) 22px minmax(0,1.15fr);gap:9px;font-size:16px}.av svg{width:22px}.av strong{font-size:16px}.qu b{font-size:21px}.qu li{font-size:16px}}
+</style>
+<main>
+<style>
+.haut .dr{display:flex;align-items:center;gap:12px;border:0;padding:0}.haut .off{flex:none;background:var(--n);color:#fff;border-radius:10px;padding:12px 20px;text-decoration:none;font-size:18px;white-space:nowrap}.haut .off:hover{background:#333}@media(max-width:560px){.haut .dr>span{display:none}.haut b{font-size:21px}.haut b i{font-size:19px}.haut .off{padding:11px 14px;font-size:16px}}
+.nu{position:relative;overflow:hidden;isolation:isolate;text-align:center;color:#fff;background:linear-gradient(#07100b 0,#31270a 35%,#14522d 54%,#0f4425 100%)}
+.nu::before{content:'';position:absolute;z-index:-1;left:-30%;right:-30%;top:48%;bottom:-30%;background:repeating-linear-gradient(90deg,#ffffff0b 0 130px,transparent 130px 260px),linear-gradient(90deg,transparent 49.85%,#ffffff30 49.85% 50.15%,transparent 50.15%);transform:perspective(500px) rotateX(52deg);transform-origin:top}
+.nu::after{content:'';position:absolute;z-index:-1;top:24px;left:5%;right:5%;height:34px;opacity:.55;background:radial-gradient(circle,#fffbe6 0 3.5px,transparent 4.5px) 0 0/15px 11px;-webkit-mask:linear-gradient(90deg,#000 105px,transparent 105px calc(100% - 105px),#000 calc(100% - 105px));mask:linear-gradient(90deg,#000 105px,transparent 105px calc(100% - 105px),#000 calc(100% - 105px))}
+.nu h2{font-size:clamp(42px,6.4vw,84px);line-height:1.16;text-shadow:0 4px 0 #0005;color:#fff}.nu h2 em{display:block;font-style:normal;color:var(--j)}.nu .in2{font-size:clamp(19px,2vw,23px);margin:16px auto 0;max-width:32em}
+.nu .ev{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;margin:48px auto 0;perspective:1500px}.nu .ev img{display:block;width:100%;height:auto;border:5px solid #0b0b0b;border-radius:16px;box-shadow:0 30px 60px #000a;aspect-ratio:1.28;object-fit:cover;object-position:top left}.nu .ev>:nth-child(1){transform:rotateY(24deg) rotate(-3deg) translateX(7%)}.nu .ev>:nth-child(2){position:relative;z-index:2;transform:scale(1.06)}.nu .ev>:nth-child(3){transform:rotateY(-24deg) rotate(3deg) translateX(-7%)}
+.nu .px{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px 40px;margin-top:50px}.nu .px div{text-align:left;font-weight:700;line-height:1.25}.nu .px b{display:block;font:400 56px/1.15 Anton,AntonR,Impact,sans-serif;color:var(--j)}.nu .px i{font:700 .78em Barlow,Arial,sans-serif;font-style:normal}.nu .btn{margin:50px 0 0;background:var(--j);color:var(--n);font-size:21px}.nu .btn:hover{background:#ffd75a}.nu .jl{margin-top:28px;font-size:20px}.nu .jl b{color:var(--j)}.nu .pt{margin-top:8px;font-size:17px}
+@media(max-width:820px){.nu .ev{grid-template-columns:minmax(0,1fr);margin-top:30px}.nu .ev>:nth-child(1),.nu .ev>:nth-child(3){display:none}.nu .ev>:nth-child(2){transform:rotate(-2deg)}.nu .px{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}.nu .px div{text-align:center}.nu .px b{font-size:48px}.nu .btn{display:block;text-align:center}}@media(max-width:560px){.nu::after{display:none}}
+</style>
+<section class="b nu" id="dix-huit-mois"><div class="w"><h2>Près de 18&nbsp;mois d’appli. <em>Un seul paiement.</em></h2><p class="in2">Tu finis ta saison avec, tu fais toute la prochaine avec. Jusqu’au 1er&nbsp;juillet&nbsp;2028.</p>
+<div class="ev"><img src="img/projet.webp" width="1300" height="914" alt="Le projet de jeu" loading="lazy"><img src="img/seance.webp" width="1500" height="1156" alt="Une séance, avec ses ateliers et ses horaires" loading="lazy"><img src="img/joueur.webp" width="1240" height="1196" alt="La fiche d’un joueur inventé" loading="lazy"></div>
+<a class="btn" href="acheter/">Découvrir les offres</a>
+<p class="jl">Ouverture des ventes le <b>18&nbsp;janvier 2027</b>. Les prix arrivent bientôt.</p><div class="c16 bt16"><strong>La bêta est ouverte jusqu’au 16&nbsp;janvier</strong><span>Laisse ton mail pour y accéder : tu reçois un mail, tu cliques « Je veux tester » et tu installes l’appli.</span><a class="a16" href="#mail-haut">Accéder à la bêta</a></div></div></section>
+<style>
+.duo{position:relative;padding:0 0 15%}.duo figure{margin:0;position:relative}.duo figure+figure{position:absolute;width:62%;right:-1%;bottom:0;transform:rotate(2deg)}.duo figcaption{position:absolute;top:-31px;right:22px;background:var(--j);color:var(--n);border:3px solid var(--n);border-radius:99px;padding:3px 16px;font-weight:700;font-size:17px}
+.duo2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:clamp(30px,4vw,50px) 0 0;padding:0;list-style:none}.duo2 li{border-top:4px solid var(--j);padding-top:12px;line-height:1.4}.duo2 b{display:block;font:400 25px/1.15 Anton,AntonR,Impact,sans-serif;text-transform:uppercase;margin-bottom:6px}
+#a-deux h2{line-height:1.22;font-size:clamp(44px,6vw,84px)}#a-deux .d{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+@media(max-width:820px){#a-deux .d,.duo2{grid-template-columns:minmax(0,1fr)}.duo{margin-top:34px}.duo figcaption{font-size:15px;top:-28px;padding:2px 13px}}
+</style>
+<section class="b ve" id="a-deux"><div class="w"><div class="d"><div><h2>À deux sur la même équipe</h2><div class="f">toi et ton adjoint, en même temps.</div>
+<p>Tu ajoutes l’adresse de ton adjoint et tu lui envoies le message que l’appli te prépare. Il ouvre l’appli sur son ordinateur et retrouve la même équipe que toi. Tu prépares la séance, il dessine les animations : chacun voit le travail de l’autre.</p><p><b>Avec l’offre Complet.</b></p></div>
+<div class="duo"><figure><img class="ec" src="img/seance.webp" alt="Chez le coach : la séance en préparation" width="1500" height="1156" loading="lazy"><figcaption>Toi</figcaption></figure><figure><img class="ec" src="img/projet.webp" alt="Chez l’adjoint : le projet de jeu de la même équipe" width="1300" height="914" loading="lazy"><figcaption>Ton adjoint</figcaption></figure></div></div>
+<ul class="duo2"><li><b>Fini les fichiers renvoyés</b>Une seule équipe, toujours à jour chez vous deux.</li><li><b>Rien ne s’écrase</b>Vous changez la même chose ? L’appli montre les deux versions, et vous gardez la bonne.</li><li><b>Même sans internet</b>Chacun continue, tout se remet ensemble au retour du réseau.</li></ul></div></section>
+<section class="b bl"><div class="w"><h2>Une seule appli</h2><div class="f">et tu gagnes du temps.</div>
+<ol class="tr"><li><b>Tout est au même endroit</b>Séances, ateliers, matchs, causeries, projet de jeu.</li><li><b>Tu gagnes du temps</b>Tu crées un atelier une fois, il se range tout seul, tu le réutilises.</li><li><b>Tu suis chaque joueur</b>Présence, temps de jeu, stats, bilan, entretien.</li></ol>
+<ul class="av"><li><s>Le carnet de séances</s><svg viewBox="0 0 30 20" fill="none" stroke="#17713A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10h24M18 3l8 7-8 7"/></svg><strong>Ta séance dessinée, minutée, en PDF</strong></li><li><s>Le tableau Excel des présences</s><svg viewBox="0 0 30 20" fill="none" stroke="#17713A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10h24M18 3l8 7-8 7"/></svg><strong>L’appel en séance, le taux calculé</strong></li><li><s>Le PowerPoint de la causerie</s><svg viewBox="0 0 30 20" fill="none" stroke="#17713A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10h24M18 3l8 7-8 7"/></svg><strong>Ta causerie avec tes animations</strong></li><li><s>Les minutes notées sur un papier</s><svg viewBox="0 0 30 20" fill="none" stroke="#17713A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10h24M18 3l8 7-8 7"/></svg><strong>Le temps de jeu de chacun</strong></li><li><s>Les dessins refaits chaque semaine</s><svg viewBox="0 0 30 20" fill="none" stroke="#17713A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10h24M18 3l8 7-8 7"/></svg><strong>Tes ateliers rangés, prêts à resservir</strong></li><li><s>Les notes perdues dans le téléphone</s><svg viewBox="0 0 30 20" fill="none" stroke="#17713A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10h24M18 3l8 7-8 7"/></svg><strong>Une fiche complète par joueur</strong></li></ul>
+<picture><source media="(max-width:640px)" srcset="img/semaine-tel.webp" width="900" height="883"><img class="ec sem" src="img/semaine.webp" alt="L’accueil de l’appli : la semaine du coach avec les séances dessinées du mardi et du jeudi" width="1500" height="738" loading="lazy"></picture></div></section>
+<section class="b no"><div class="w"><div class="jo"><div><h2>Chaque joueur, suivi pour de vrai</h2><div class="f">tu ne gardes plus tout en tête.</div>
+<p>Tu fais l’appel, tu joues ton match, et sa fiche se remplit. Tu vois qui joue peu, qui manque souvent, qui progresse. Et le jour de l’entretien, tu arrives avec du concret.</p><a class="btn" href="#mail-bas">Je veux être prévenu</a></div>
+<div class="pile" style="padding:0"><img class="ec" src="img/joueur.webp" alt="Les statistiques d’un joueur dans l’appli : minutes match par match, présence, rôle en match" width="1240" height="1196" loading="lazy"></div></div>
+<ul class="qu"><li><b>Temps de jeu</b>Ses minutes, comparées au reste du groupe.</li><li><b>Présence</b>Séance après séance, calculée toute seule.</li><li><b>Progression</b>Ses notes, ses points forts, son objectif.</li><li><b>Entretien</b>Préparé depuis sa fiche, avec un PDF à garder.</li></ul></div></section>
+<style>
+.gr{background:#f4f0e2}.pt2{margin-top:clamp(40px,6vw,80px)}.pt2 h3{font:400 clamp(30px,3.4vw,46px)/1.1 Anton,AntonR,Impact,sans-serif;text-transform:uppercase;margin:0}.pt2 p{font-size:20px;margin:10px 0 22px;max-width:40em}.pt2 .ec{width:100%}
+@media(max-width:640px){.gr{padding-left:12px;padding-right:12px}}
+</style>
+<section class="b gr"><div class="w"><h2>Grand groupe ? Personne n’est oublié</h2><div class="f">groupes et équipes en quelques touches.</div>
+<div class="pt2"><h3>À l’entraînement</h3><p>Tu fais de 2 à 6 groupes. L’appli montre qui va où, sur quel atelier et à quelle heure.</p><picture><source media="(max-width:640px)" srcset="img/groupes-tel.webp" width="900" height="612"><img class="ec" src="img/groupes.webp" alt="Trois groupes qui tournent sur trois ateliers, avec les horaires" width="1600" height="860" loading="lazy"></picture></div><div class="pt2"><h3>Le week-end</h3><p>Jusqu’à 5 équipes le même jour, de A à E. Tu touches un joueur, tu choisis son équipe.</p><picture><source media="(max-width:640px)" srcset="img/equipes-tel.webp" width="900" height="423"><img class="ec" src="img/equipes.webp" alt="La répartition des joueurs en équipes A, B et C" width="1600" height="496" loading="lazy"></picture></div><div class="pt2"><h3>Sur la saison</h3><p>Les convocations se comptent toutes seules. Tu vois tout de suite qui a été appelé moins souvent que les autres.</p><picture><source media="(max-width:640px)" srcset="img/convocations-tel.webp" width="900" height="410"><img class="ec" src="img/convocations.webp" alt="Le nombre de convocations des joueurs les plus et les moins appelés" width="1600" height="452" loading="lazy"></picture></div>
+</div></section>
+<section class="b bl"><div class="w d"><div><h2>Tes séances et tes ateliers</h2><div class="f">prêts en quelques gestes.</div>
+<p>Range tes ateliers avec leur dessin, leurs règles et leur matériel. Quand tu prépares ta séance, tu pioches dedans et le déroulé se calcule.</p>
+<ul><li>Bibliothèque classée, avec recherche</li><li>Terrain à dessiner toi-même</li><li>Fiche PDF prête à imprimer</li></ul></div>
+<picture><source media="(max-width:640px)" srcset="img/seance-tel.webp" width="900" height="897"><img class="ec" src="img/seance.webp" alt="Une séance dans l’appli : les ateliers avec leur horaire à gauche, le dessin et les règles à droite" width="1500" height="1156" loading="lazy"></picture></div><div class="w pt2"><h3>Tes ateliers, rangés une bonne fois</h3><p>Dessinés une fois, classés par thème, prêts pour la prochaine séance.</p><picture><source media="(max-width:640px)" srcset="img/ateliers-tel.webp" width="900" height="1550"><img class="ec" src="img/ateliers.webp" alt="Six ateliers dans l’appli avec leur dessin : activation, gestion des espaces, profondeur, appel dans le dos, jeu en réseau et jeu final" width="1500" height="1138" loading="lazy"></picture></div></section>
+<section class="b ve"><div class="w d inv"><div><h2>Ton projet de jeu</h2><div class="f">il bouge, enfin.</div>
+<p>Tu glisses un joueur, il court. Tu glisses le ballon, c’est une passe. Puis tu ranges ton animation dans tes dossiers, à ta façon.</p>
+<ul><li>Animations page par page</li><li>Dossiers et sous-dossiers libres</li><li>Export en vidéo pour tes joueurs</li></ul></div>
+<picture><source media="(max-width:640px)" srcset="img/projet-tel.webp" width="900" height="654"><img class="ec" src="img/projet.webp" alt="Le projet de jeu dans l’appli : des dossiers offensifs et défensifs avec leurs animations" width="1300" height="914" loading="lazy"></picture></div></section>
+<section class="b no"><div class="w d"><div><h2>Tes causeries</h2><div class="f">sans tout refaire.</div>
+<p>L’animation de ton projet de jeu se glisse directement dans ta causerie. Tu la projettes, tes joueurs voient l’idée.</p>
+<ul><li>Animations réutilisées telles quelles</li><li>Projection plein écran</li><li>Match, compo et consignes réunis</li></ul></div>
+<picture><source media="(max-width:640px)" srcset="img/causeries-tel.webp" width="900" height="772"><img class="ec" src="img/causeries.webp" alt="Une causerie projetée en plein écran avec une animation de relance courte" width="1300" height="731" loading="lazy"></picture></div></section>
+<style>
+.pre{display:inline-block;border:2px solid;border-radius:99px;padding:4px 14px;font-weight:700;font-size:15px;margin-bottom:16px}
+.clu{background:var(--j);border:4px solid var(--n);border-radius:16px;padding:clamp(16px,2.4vw,30px)}.clu>b{display:block;font:400 clamp(22px,2.3vw,30px)/1.1 Anton,AntonR,Impact,sans-serif;text-transform:uppercase;margin-bottom:14px}
+.at{display:flex;align-items:center;gap:14px;background:#fff;border:3px solid var(--n);border-radius:12px;padding:10px 14px;margin-top:10px}.at img{width:104px;height:auto;flex:none;border-radius:6px}.at strong{display:block;line-height:1.25}.at span{font-size:15px;display:block;line-height:1.3}
+</style>
+<style>
+#complet h2{line-height:1.22}#complet .f{white-space:normal}
+.cplt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(30px,4vw,48px)}
+.cplt div{background:#fff;color:var(--n);border:4px solid var(--n);border-radius:16px;padding:20px 20px 22px}
+.cplt h3{font:400 30px/1.2 Anton,AntonR,Impact,sans-serif;text-transform:uppercase;margin:0 0 12px;padding-bottom:8px;border-bottom:5px solid var(--j)}
+.cplt ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.cplt li{line-height:1.3;padding-left:20px;position:relative}.cplt li:before{content:"";position:absolute;left:0;top:.42em;width:10px;height:10px;border-radius:50%;background:var(--v)}
+@media(max-width:1000px){.cplt{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.cplt{grid-template-columns:minmax(0,1fr);gap:14px}}
+</style>
+<section class="b ve" id="complet"><div class="w"><h2>L’offre Complet</h2><div class="f">Prépare, analyse, fais progresser. À plusieurs.</div>
+<p>Toute l’offre Essentiel (séances, ateliers, effectif, présences, matchs), et en plus :</p>
+<div class="cplt"><div><h3>Ton jeu</h3><ul><li>Projet de jeu</li><li>Animations</li><li>Causeries à projeter</li></ul></div><div><h3>Tes matchs</h3><ul><li>Codage du match en direct</li><li>Bilan écrit</li><li>Détail des buts</li><li>Ce qui change quand on gagne</li></ul></div><div><h3>Tes joueurs</h3><ul><li>Entretiens</li><li>Fiche en PDF</li><li>Statistiques avancées</li><li>Charge d’entraînement</li><li>Thèmes travaillés</li><li>Tableaux personnalisés</li></ul></div><div><h3>Ton staff</h3><ul><li>Ton adjoint</li><li>Un autre membre</li><li>Une personne en lecture seule</li><li>Chacun son compte</li></ul></div></div></div></section>
+<section class="b bl"><div class="w d inv"><div><div class="pre">Pour les clubs</div><h2>Ton club dans l’appli</h2><div class="f">on partage, on gagne du temps.</div>
+<p>Tu rejoins les éducateurs de ton club avec un simple code. Chacun choisit les ateliers qu’il partage, les autres piochent dedans.</p>
+<ul><li>Un code pour relier les coachs du club</li><li>Les ateliers du club, à reprendre dans tes séances</li><li>Une vue d’ensemble pour le responsable technique</li></ul></div>
+<div class="clu" role="img" aria-label="Exemple d’ateliers partagés entre les éducateurs d’un club"><b>Les ateliers du club</b>
+<div class="at"><img src="img/club-1.webp" alt="" width="260" height="169" loading="lazy"><div><strong>Gestion de la profondeur</strong><span>Coach des U13</span></div></div>
+<div class="at"><img src="img/club-2.webp" alt="" width="260" height="169" loading="lazy"><div><strong>Coordonner l’appel dans le dos et la passe</strong><span>Coach des U15</span></div></div>
+<div class="at"><img src="img/club-3.webp" alt="" width="260" height="169" loading="lazy"><div><strong>Jeu en réseau</strong><span>Coach des U18</span></div></div>
+</div></div></section>
+</main>
+
+<style>
+.fi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(34px,6vw,84px)}.fi h2{margin-bottom:22px}
+details{border-top:3px solid var(--n);padding:4px 0}details:last-child{border-bottom:3px solid var(--n)}summary{font-weight:700;font-size:20px;padding:13px 0;cursor:pointer}details p{margin:0 0 16px}
+footer{background:var(--n);color:#fff;padding:30px max(20px,5vw);font-size:16px}footer .w{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between}footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}footer a{padding:9px 0}
+dialog{border:4px solid var(--n);border-radius:16px;padding:26px;max-width:620px;width:calc(100% - 32px);color:var(--n);background:#fff}dialog::backdrop{background:#151515b0}dialog h2{font-size:32px}dialog p{margin:14px 0}dialog h2:focus{outline:0}.pt a{display:inline-block;padding:6px 0}.no :focus-visible,footer :focus-visible{outline-color:var(--j)}
+@media(max-width:820px){.fi{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="b"><div class="w fi"><div><h2>Ouverture des ventes le 18 janvier 2027</h2>
+<form data-f="bas" novalidate><p style="margin:0 0 20px;max-width:26em">Ce qui arrive dans l’appli, les nouveautés, la date d’ouverture : laisse ton mail et tu le sauras en premier.</p><label for="mail-bas"><span class="bt16">La bêta est ouverte : laisse ton mail</span><span class="ap16">Reçois les nouvelles du Bureau du Coach</span></label><div><input id="mail-bas" type="email" autocomplete="email" inputmode="email" placeholder="ton@mail.fr" required><button><span class="bt16">Je veux la bêta</span><span class="ap16">Préviens-moi</span></button></div><ol class="e16 bt16"><li>Tu laisses ton mail</li><li>Tu reçois un mail</li><li>Tu cliques « Je veux tester » et tu installes l’appli sur ton ordinateur</li></ol><p class="pt">Ton mail sert seulement à te donner des nouvelles du Bureau du Coach. Tu te désinscris quand tu veux. Réservé aux éducateurs de 15 ans et plus. <a href="#conf" data-d="conf">Confidentialité</a></p></form><div class="vd"><h3>Tu veux la voir en vrai ?</h3><p>Je te montre l’appli en visio, 20 minutes, et tu poses toutes tes questions.</p><a class="btn dem" href="mailto:contact@lebureauducoach.fr?subject=Je%20veux%20une%20d%C3%A9mo&body=Salut%2C%0A%0AJe%20voudrais%20voir%20l%27appli.%0A%0AMon%20club%20et%20mon%20%C3%A9quipe%20%3A%20%0AMes%20disponibilit%C3%A9s%20%3A%20%0A">Demander une démo</a><p class="pt">Ou écris à contact@lebureauducoach.fr</p></div></div>
+<div>
+<details open><summary>Quand est-ce que je peux l’essayer ?</summary><p>Maintenant, en version bêta. Laisse ton adresse : tu reçois un mail pour la tester.</p></details>
+<details><summary>Combien ça coûte ?</summary><p><span class="bt16">La bêta est ouverte jusqu’au 16&nbsp;janvier : <a href="#mail-haut">laisse ton mail pour y accéder</a>. </span>Les prix arrivent bientôt. Laisse ton mail et tu seras prévenu. Ce que contient chaque offre est déjà sur <a href="acheter/">la page des offres</a>.</p><p>Tu veux voir l’appli d’abord, ou équiper ton club ? Demande une démo.</p><p><a class="btn dem" href="mailto:contact@lebureauducoach.fr?subject=Je%20veux%20une%20d%C3%A9mo&body=Salut%2C%0A%0AJe%20voudrais%20voir%20l%27appli.%0A%0AMon%20club%20et%20mon%20%C3%A9quipe%20%3A%20%0AMes%20disponibilit%C3%A9s%20%3A%20%0A">Demander une démo</a></p></details>
+<details><summary>Ça marche sur quoi ?</summary><p>L’appli s’installe sur ton ordinateur, Windows ou Mac. Sur ton téléphone, ce n’est pas une application : c’est un onglet de ton navigateur, que tu poses sur ton écran d’accueil. Il sert au bord du terrain : ta séance, l’appel, la convocation, ton match. Cette version n’est pas encore parfaitement au point : pour préparer et dessiner, prends ton ordinateur.</p></details>
+<details><summary>Il y a des ateliers dedans ?</summary><p>Les tiens. Tu les dessines dans l’appli, ou tu importes les documents que tu as déjà. Ensuite, ils sont rangés et prêts à resservir.</p></details>
+</div></div></section>
+<footer><div class="w"><nav aria-label="Réseaux"><a href="https://www.instagram.com/lebureauducoach/">Instagram</a><a href="https://www.facebook.com/profile.php?id=61598117034585">Facebook</a><a href="https://www.linkedin.com/company/lebureauducoach/">LinkedIn</a></nav><nav aria-label="Informations"><a href="#ment" data-d="ment">Mentions légales</a><a href="/conditions-de-vente/">Conditions de vente</a><a href="/conditions-utilisation/">Conditions d’utilisation</a><a href="/confidentialite/">Confidentialité</a></nav></div></footer>
+
+<dialog id="conf" aria-labelledby="t-conf"><h2 id="t-conf" tabindex="-1" autofocus>Confidentialité</h2>
+<p><b>Qui est responsable :</b> Maxime Lambert, éditeur du Bureau du Coach (contact@lebureauducoach.fr).</p><p><b>Ce qu’on garde :</b> ton mail, la date de ton inscription, le formulaire utilisé et ce que tu nous écris (réponse à un mail, demande de démo). Nos prestataires techniques voient aussi ton adresse internet (IP), pour faire marcher et protéger la page.</p>
+<p><b>Pourquoi :</b> te prévenir de l’ouverture et te donner des nouvelles du Bureau du Coach, avec ton accord. Te répondre et organiser ta démo, à ta demande. Protéger la page, dans notre intérêt légitime. Tu n’es pas obligé de donner ton mail : sans lui, on ne peut simplement pas te prévenir. Jamais de revente.</p>
+<p><b>Combien de temps :</b> jusqu’à ta désinscription, et au plus 3 ans après notre dernier échange. Pour te désinscrire, réponds « STOP » à un de nos mails ou écris-nous. On garde alors seulement ton adresse, pour ne plus t’écrire.</p>
+<p><b>Avec qui :</b> Supabase, société américaine, qui garde la liste en France (Paris). Brevo, société française, pour l’envoi des mails. OVHcloud, société française, pour notre boîte mail. Cloudflare, société américaine, pour l’hébergement de la page. Et l’outil de visio indiqué dans ton invitation, si tu demandes une démo. Si des données sont vues depuis un pays hors d’Europe, c’est encadré par les règles européennes sur les transferts (clauses types ou accord Europe–États-Unis). Écris-nous pour en avoir une copie.</p>
+<p><b>Tes droits :</b> voir, corriger, récupérer ou effacer tes données, limiter leur usage, t’y opposer, ou retirer ton accord à tout moment, en écrivant à contact@lebureauducoach.fr. Tu peux aussi t’adresser à la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
+<p><b>Mesure de visites :</b> Cloudflare compte les visites et la vitesse d’affichage de cette page, pour l’améliorer. Nous ne voyons que des chiffres d’ensemble, jamais qui tu es. Aucune publicité.</p>
+<button data-x>Fermer</button></dialog>
+<dialog id="ment" aria-labelledby="t-ment"><h2 id="t-ment" tabindex="-1" autofocus>Mentions légales</h2><p><b>Éditeur :</b> Maxime Lambert, entrepreneur individuel (EI), immatriculé au Registre national des entreprises sous le numéro 952 550 549 (SIRET 952 550 549 00010).</p><p><b>Adresse :</b> 84 Allée Louis Pétraz, 73490 La Ravoire</p><p><b>Téléphone :</b> 06 70 74 82 70</p><p><b>Contact :</b> contact@lebureauducoach.fr</p><p><b>Responsable de la publication :</b> Maxime Lambert</p><p><b>Hébergeur :</b> Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 650 319 8930.</p><button data-x>Fermer</button></dialog>
+
+<script>
+{
+/* inscriptions rangées dans la base du Bureau du Coach (Supabase, Paris), table « attente » : serveur/attente.sql.
+   Clé publique, faite pour être ici : elle permet seulement d'ajouter un mail. Hors du vrai site, c'est un aperçu : rien n'est envoyé. */
+const BASE='https://rrnlciitzspisdgoccdx.supabase.co/rest/v1/rpc/rejoindre_attente',CLE='sb_publishable_iwqoDeJo1G0YwTGnyzrAew_m63zn-pu';
+const ENVOI=/(^|\.)lebureauducoach\.fr$|\.workers\.dev$/.test(location.hostname);
+const envoyer=async(mail,ou)=>{if(!ENVOI)return;
+ const r=await fetch(BASE,{method:'POST',headers:{apikey:CLE,'Content-Type':'application/json'},body:JSON.stringify({p_mail:mail,p_origine:'site-'+ou}),signal:AbortSignal.timeout?.(15000)});if(!r.ok)throw new Error('refus '+r.status);};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;e.textContent=x;return e};
+document.querySelectorAll('form').forEach(f=>{
+ const i=f.querySelector('input'),b=f.querySelector('button'),p=el('p','pt err','');p.setAttribute('role','alert');p.hidden=true;f.firstElementChild.nextElementSibling.after(p);
+ if(!ENVOI)f.append(el('p','pt','Aperçu : rien n’est envoyé pour l’instant.'));
+ const dire=t=>{p.textContent=t;p.hidden=!t};i.addEventListener('input',()=>dire(''));
+ f.addEventListener('submit',async e=>{e.preventDefault();const mail=i.value.trim();
+  if(!/^[^\s@<>"]+@[^\s@<>"]+\.[a-z0-9-]{2,}$/i.test(mail)){dire('Vérifie ton adresse, par exemple ton@mail.fr');i.focus();return}
+  const lb=b.innerHTML;b.disabled=true;b.textContent='Un instant…';
+  try{await envoyer(mail,f.dataset.f)}catch(_){b.disabled=false;b.innerHTML=lb;dire('Ça n’a pas marché. Réessaie dans un instant.');b.focus();return}
+  const ok=el('p','ok',ENVOI?'C’est noté, coach. Un mail pour tester la bêta arrive bientôt. Regarde aussi dans les indésirables.':'C’est noté, coach. (Aperçu : ton mail n’a pas été gardé.)');ok.tabIndex=-1;ok.id=i.id;
+  const q=el('p','','En attendant, retrouve-nous sur Instagram, Facebook et LinkedIn.');q.style.margin='0';f.replaceChildren(ok,q);ok.focus()});
+});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-d]');if(a){e.preventDefault();document.getElementById(a.dataset.d).showModal()}if(e.target.closest('[data-x]'))e.target.closest('dialog').close()});
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('pointerdown',e=>{const r=d.getBoundingClientRect();if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close()}));
+/* lebureauducoach.fr/#ment et /#conf : liens de l'appli */
+const lien=()=>{if(location.hash==='#cgv')return location.replace('/conditions-de-vente/');if(location.hash==='#cgu')return location.replace('/conditions-utilisation/');if(location.hash==='#conf')return location.replace('/confidentialite/');const d=/^#(ment|conf)$/.test(location.hash)&&document.getElementById(location.hash.slice(1));if(d&&!d.open)d.showModal()};lien();addEventListener('hashchange',lien);
+/* l'hébergeur n'envoie pas la vidéo par morceaux, ce que l'iPhone demande : on la charge donc en entier avant de la lancer (130 Ko) */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const v=document.getElementById('demo');fetch('img/anim.mp4').then(r=>r.ok?r.blob():Promise.reject()).then(b=>{v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));return v.play()}).catch(()=>{})}
+}
+</script>
+</body></html>

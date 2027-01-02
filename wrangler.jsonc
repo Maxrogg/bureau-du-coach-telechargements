@@ -1,0 +1,9 @@
+{
+  // Le site lebureauducoach.fr. Les adresses (routes) restent réglées dans Cloudflare : ne pas les ajouter ici.
+  "name": "lebureauducoach-site",
+  "account_id": "7d9075dc4e021c664ac5a000d180c3f6",
+  "compatibility_date": "2027-01-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": { "directory": "./site" }
+}

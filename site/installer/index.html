@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Installer Le Bureau du Coach</title>
+<meta name="claude:search" content="Mode d'emploi pour installer une appli d'éducateur de football sur un ordinateur. On choisit Windows ou Mac, puis on suit trois étapes : télécharger, passer l'avertissement, ouvrir. Grande page jaune et noire avec des dessins des fenêtres, du type page de téléchargement ou guide d'installation.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="img/icone.svg">
+<style>
+@font-face{font-family:Anton;src:url(polices/anton.woff2);font-display:swap}
+@font-face{font-family:Feutre;src:url(polices/feutre.woff2);font-display:swap}
+@font-face{font-family:Barlow;font-weight:500;src:url(polices/barlow-500.woff2);font-display:swap}
+@font-face{font-family:Barlow;font-weight:700;src:url(polices/barlow-700.woff2);font-display:swap}
+:root{color-scheme:light;--j:#FFC926;--n:#151515;--v:#17713A}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--j);color:var(--n);font:500 18px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font:400 1em/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0;text-wrap:balance}
+.f{font:400 1em/1.1 Feutre,cursive;display:inline-block;transform:rotate(-2.5deg)}
+.b{padding:clamp(40px,6vw,80px) max(20px,5vw)}.w{max-width:1180px;margin:auto}
+a{color:inherit}img{display:block;max-width:100%;height:auto}:focus-visible{outline:3px solid var(--v);outline-offset:3px}[hidden]{display:none!important}
+.haut{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700}
+.haut b{font:400 25px/1 Anton,Impact,sans-serif;text-transform:uppercase}.haut b i{font:400 22px/1 Feutre,cursive;text-transform:none}
+.haut span{border:2px solid;border-radius:99px;padding:5px 14px;font-size:15px;white-space:nowrap}
+.hero{padding-top:20px;padding-bottom:clamp(30px,4vw,52px)}
+h1{font-size:clamp(46px,6.7vw,88px);margin-top:clamp(26px,4vw,48px)}h1+.f{font-size:clamp(31px,4.2vw,54px);margin-top:8px}
+.intro{max-width:34em;margin:24px 0 0;font-size:19px}
+.ici2,.surtel .pasici{display:none}.surtel .ici2{display:block}
+.choix{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+button,.dl{font:700 19px/1.25 Barlow,Arial,sans-serif;cursor:pointer;color:var(--n)}
+.choix button{flex:0 1 220px;min-height:62px;border:4px solid var(--n);border-radius:14px;background:none}.choix button[aria-pressed=true]{background:var(--n);color:#fff}
+.bl{background:#fff}.no{background:var(--n);color:#fff}
+h2{font-size:clamp(34px,4.4vw,58px)}
+.et{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,5vw,72px);align-items:center;padding:clamp(28px,4vw,48px) 0;border-top:4px solid var(--n)}
+.et:first-of-type{margin-top:26px}.et h3{font-size:clamp(27px,3vw,38px)}.et p{margin:14px 0 0;max-width:32em}.et ol{margin:14px 0 0;padding-left:1.3em}.et li{padding:4px 0}
+.pt{font-size:16px;line-height:1.4}
+.dl{display:inline-block;margin-top:18px;background:var(--j);border:4px solid var(--n);border-radius:14px;padding:14px 22px;text-decoration:none}.dl small{display:block;font:500 16px/1.3 Barlow,Arial,sans-serif}
+.dl:not([href]){background:#eee;border-style:dashed;cursor:default}.dl+.dl{margin-top:12px}
+.fen{border:4px solid var(--n);border-radius:16px;background:#fff;padding:22px;max-width:500px;width:100%;margin:auto;font-size:17px;line-height:1.35}
+.fen b{display:block;font-size:21px;margin-bottom:8px}.fen p{margin:0}.fen+.fen{margin-top:16px}
+.fen .r{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}.fen i{font-style:normal;border:2px solid #888;border-radius:8px;padding:7px 14px;color:#555}
+.fen .ici,.fen u.ici{border:3px solid var(--n);background:var(--j);color:var(--n);font-weight:700;border-radius:8px;padding:7px 14px;text-decoration:none;display:inline-block}
+.fen u.ici{margin-top:12px}.bleu{background:#1d5c99;color:#fff}.bleu i{color:#fff;border-color:#fff}
+.lg{text-align:center;font-size:16px;margin:10px 0 0!important;max-width:none!important}
+.p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}.p ul{list-style:none;padding:0;margin:22px 0 0}.p li{padding:12px 0;border-top:2px solid #ffffff38}.p li b{color:var(--j)}.no h2{color:var(--j)}
+.p img{border-radius:14px;width:100%;max-width:492px;margin:auto;border:2px solid #ffffff38}
+details{border-top:3px solid var(--n);padding:4px 0}details:last-child{border-bottom:3px solid var(--n)}summary{font-weight:700;font-size:20px;padding:13px 0;cursor:pointer}details p{margin:0 0 16px;max-width:44em}
+.qs{margin-top:24px}footer{background:var(--n);color:#fff;padding:28px max(20px,5vw);font-size:17px}
+.trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,4vw,48px);margin-top:28px}.trois>div{border-top:4px solid var(--n);padding-top:18px}.trois h3{font-size:clamp(23px,2.1vw,28px)}.trois p{margin:12px 0 0}
+@media(max-width:820px){.trois{grid-template-columns:minmax(0,1fr)}.et,.p{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="b hero"><div class="w">
+<div class="haut"><b>Le Bureau <i class="f">du Coach</i></b><span>Version bêta</span></div>
+<h1>Installe l’appli</h1><div class="f">en 2 minutes.</div>
+<p class="intro">Trois étapes, et on te montre où cliquer à chaque fois. Entre avec l’adresse mail qui a reçu notre mail : c’est la seule qui ouvre ton accès. Tu reçois un code, pas de mot de passe à retenir.</p>
+<p class="intro"><b>Le guide des testeurs</b> te suit pas à pas, de l’installation à ton premier match : <a href="/guide-testeurs.pdf" target="_blank" rel="noopener"><b>ouvrir le guide</b></a> (PDF, 5 pages).</p>
+<div class="choix" id="choix" role="group" aria-label="Ton ordinateur" hidden><button type="button" id="b-windows">J’ai un Windows</button><button type="button" id="b-mac">J’ai un Mac</button><button type="button" id="b-telephone">Sur mon téléphone</button></div>
+</div></header>
+<main>
+<section class="b bl" id="s-windows"><div class="w"><h2>Sur Windows</h2>
+<div class="et"><div><h3>1. Télécharge l’appli</h3>
+<a class="dl" data-l="windows">Télécharger pour Windows<small>Environ 115 Mo</small></a>
+<p>Le navigateur peut dire que ce fichier n’est pas courant. Garde-le : dans Edge, passe sur le fichier, clique sur « … » puis sur « Conserver ».</p></div>
+<div><div class="fen"><b>Bureau-du-Coach-Windows…exe</b><p>Ce fichier n’est pas souvent téléchargé.</p><div class="r"><i>Supprimer</i><span class="ici">Conserver</span></div></div><p class="lg">Dessin. Les mots changent un peu selon ton navigateur.</p></div></div>
+<div class="et"><div><h3>2. Ouvre le fichier</h3>
+<p>Double-clique dessus dans tes Téléchargements. Une fenêtre bleue peut apparaître. C’est normal :</p>
+<ol><li>clique sur <b>« Informations complémentaires »</b> ;</li><li>puis sur <b>« Exécuter quand même »</b>.</li></ol>
+<p>L’installation se fait toute seule.</p></div>
+<div><div class="fen bleu"><b>Windows a protégé votre ordinateur</b><p>Une application non reconnue n’a pas démarré.</p><u class="ici">Informations complémentaires</u><div class="r"><span class="ici">Exécuter quand même</span><i>Ne pas exécuter</i></div></div><p class="lg">Dessin. Le deuxième bouton apparaît après le premier clic.</p></div></div>
+<div class="et"><div><h3>3. C’est prêt</h3><p>L’icône « Bureau du Coach » est sur ton bureau. La prochaine fois, un double-clic dessus suffit.</p></div>
+<div><img src="img/icone.svg" alt="L’icône de l’appli" width="130" height="130" style="margin:auto"><p class="lg"><b>Bureau du Coach</b></p></div></div>
+</div></section>
+
+<section class="b bl" id="s-mac"><div class="w"><h2>Sur Mac</h2>
+<div class="et"><div><h3>1. Télécharge l’appli</h3>
+<p>Regarde d’abord ton numéro de macOS : menu Pomme en haut à gauche, puis « À propos de ce Mac ».</p>
+<a class="dl" data-l="mac">macOS 13 ou plus récent<small>Environ 226 Mo</small></a><br><a class="dl" data-l="vieux">macOS 11 ou 12<small>Environ 194 Mo</small></a>
+<p class="pt"><b>Ton macOS est plus ancien que le 11 ?</b> Ne télécharge rien, écris-nous à <a href="mailto:contact@lebureauducoach.fr?subject=Mon%20Mac%20est%20plus%20ancien%20que%20macOS%2011">contact@lebureauducoach.fr</a> : on regarde avec toi.</p>
+<p class="pt">Utilise Safari ou Chrome pour télécharger, pas WhatsApp.</p></div>
+<div><div class="fen"><b>À propos de ce Mac</b><p>MacBook Air</p><p style="margin-top:10px"><span class="ici">macOS 14.5</span></p></div><p class="lg">Dessin. Seul le premier nombre compte : ici, 14.</p></div></div>
+<div class="et"><div><h3>2. Range-la dans Applications</h3>
+<p>Ouvre tes Téléchargements. Si tu vois un fichier .zip, double-clique dessus. Puis glisse « Bureau du Coach » dans le dossier Applications.</p></div>
+<div><div class="fen" style="display:flex;align-items:center;justify-content:center;gap:18px;text-align:center"><div><img src="img/icone.svg" alt="" width="76" height="76" style="margin:auto">Bureau du Coach</div><svg viewBox="0 0 30 20" width="46" fill="none" stroke="#17713A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M2 10h24M18 3l8 7-8 7"/></svg><div><svg viewBox="0 0 76 76" width="76" aria-hidden="true"><path d="M6 18h22l7 8h35v38H6z" fill="#FFC926" stroke="#151515" stroke-width="4" stroke-linejoin="round"/></svg><br>Applications</div></div></div></div>
+<div class="et"><div><h3>3. Ouvre-la</h3>
+<p>Double-clique sur « Bureau du Coach » dans Applications. La première fois, ton Mac rappelle qu’elle vient d’Internet : clique sur <b>« Ouvrir »</b>.</p>
+<p>L’appli est signée et contrôlée par Apple.</p></div>
+<div><div class="fen"><b>« Bureau du Coach » a été téléchargé depuis Internet.</b><p>Voulez-vous vraiment l’ouvrir ?</p><div class="r"><i>Annuler</i><span class="ici">Ouvrir</span></div></div><p class="lg">Dessin. Ensuite, un double-clic suffit à chaque fois.</p></div></div>
+</div></section>
+
+<section class="b bl" id="s-telephone"><div class="w"><h2>Sur ton téléphone</h2>
+<div class="et"><div><h3>1. Ouvre l’appli</h3>
+<p class="pasici">Avec l’appareil photo de ton téléphone, vise le carré. Ou tape <b>lebureauducoach.fr/appli</b> dans Safari (iPhone) ou Chrome (Android).</p>
+<div class="ici2"><a class="dl" href="https://lebureauducoach.fr/appli/">Ouvrir l’appli<small>Rien à télécharger</small></a><p>Sur iPhone, utilise Safari. Sur Android, utilise Chrome.</p></div></div>
+<div class="pasici"><div class="fen" style="max-width:270px"><svg viewBox="0 0 33 33" width="210" height="210" role="img" aria-label="QR code qui ouvre lebureauducoach.fr/appli" style="display:block;margin:auto;background:#fff" shape-rendering="crispEdges"><path d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM19 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM21 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM13 7h1v1h-1zM16 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM19 9h1v1h-1zM22 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM27 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM30 11h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM13 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM4 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM30 13h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM24 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM26 17h1v1h-1zM29 17h1v1h-1zM2 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM17 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM28 20h1v1h-1zM4 21h1v1h-1zM11 21h1v1h-1zM14 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM23 21h1v1h-1zM28 21h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM29 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM19 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM2 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM30 27h1v1h-1zM2 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM23 28h1v1h-1zM25 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM26 29h1v1h-1zM27 29h1v1h-1zM29 29h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM18 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM26 30h1v1h-1zM29 30h1v1h-1z"/></svg></div><p class="lg">lebureauducoach.fr/appli</p></div></div>
+<div class="et"><div><h3>2. Mets l’icône sur ton écran</h3>
+<p><b>Sur iPhone</b></p><ol><li>Touche le bouton Partager <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="bouton Partager" style="vertical-align:-6px"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>, en bas de l’écran ou dans le menu « … ».</li><li>Choisis <b>« Sur l’écran d’accueil »</b>, puis <b>« Ajouter »</b>.</li></ol>
+<p><b>Sur Android</b></p><ol><li>Touche les trois points, en haut à droite.</li><li>Choisis <b>« Ajouter à l’écran d’accueil »</b> ou <b>« Installer »</b>.</li></ol></div>
+<div><div class="fen"><b>iPhone</b><p style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="bouton Partager" style="vertical-align:-6px"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg> <span class="ici">Sur l’écran d’accueil</span></p></div><div class="fen"><b>Android</b><p style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><svg viewBox="0 0 6 24" width="7" height="26" aria-hidden="true"><circle cx="3" cy="4" r="2.4"/><circle cx="3" cy="12" r="2.4"/><circle cx="3" cy="20" r="2.4"/></svg> <span class="ici">Ajouter à l’écran d’accueil</span></p></div><p class="lg">Dessin. Les mots changent un peu selon ton téléphone.</p></div></div>
+<div class="et"><div><h3>3. Entre avec le même mail</h3><p>Ouvre l’appli avec sa nouvelle icône. Tape la même adresse mail que sur ton ordinateur, puis le code reçu. Tu retrouves tout ton travail.</p></div>
+<div><img src="img/icone.svg" alt="L’icône de l’appli" width="130" height="130" style="margin:auto"><p class="lg"><b>Bureau Coach</b></p></div></div>
+<div class="et"><div><h3>À quoi elle sert</h3><p>Ce n’est pas une application : c’est un onglet de ton navigateur, posé sur ton écran d’accueil. Il sert au bord du terrain. <b>Cette version n’est pas encore parfaitement au point.</b> Pour préparer et dessiner, prends ton ordinateur.</p></div>
+<div><ul style="margin:0;padding-left:1.2em"><li><b>À l’entraînement</b> : ta séance du jour et l’appel.</li><li><b>La veille du match</b> : la convocation.</li><li><b>Le jour du match</b> : ta compo, et tu codes le match en direct.</li><li><b>Quand tu veux</b> : tu revois les animations de ton projet de jeu.</li><li><b>Perdu ?</b> Touche le « ? » en haut d’une page : un tuto te montre les gestes.</li></ul></div></div>
+</div></section>
+
+<section class="b no"><div class="w p"><div><h2>Ta première ouverture</h2>
+<ul><li>Tape ton adresse mail, puis <b>« Recevoir mon code »</b>.</li><li>Tape le code à 6 chiffres reçu par mail, puis <b>« Ouvrir mon bureau »</b>. Le mail vient de « Le Bureau du Coach » (contact@lebureauducoach.fr). Le code est valable une heure. Regarde aussi dans les indésirables.</li><li><b>« Donner mon avis »</b>, dans le menu de gauche (ou dans « Plus » sur téléphone) : dis-nous ce qui coince et ce qui manque.</li></ul></div>
+<img src="img/premier.webp" alt="Le premier écran de l’appli : ton adresse mail, puis le bouton Recevoir mon code" width="492" height="324"></div></section>
+
+<section class="b bl"><div class="w"><h2>Avant d’ajouter tes joueurs</h2>
+<div class="trois"><div><h3>Ton club est d’accord</h3><p>Demande-lui avant d’entrer tes joueurs dans l’appli, et préviens les parents.</p></div>
+<div><h3>Rien de médical</h3><p>Pas de blessure, de maladie ni de traitement, même dans une note. Un joueur absent est « Indisponible », c’est tout.</p></div>
+<div><h3>Pas de photo sans accord</h3><p>Il te faut l’accord écrit des deux parents, et l’avis du joueur.</p></div></div></div></section>
+
+<section class="b"><div class="w"><h2>Si ça coince</h2><div class="qs">
+<details open id="q2-windows"><summary>Pourquoi Windows m’avertit ?</summary><p>L’appli est toute neuve et Windows ne la connaît pas encore. Il prévient donc avant de l’ouvrir. Installe-la seulement depuis cette page, jamais depuis un fichier que quelqu’un t’a transféré.</p></details>
+<details><summary>On me dit que le fichier est dangereux ou abîmé</summary><p>Là, ce n’est pas l’avertissement habituel. N’insiste pas : supprime le fichier et envoie-nous une photo de l’écran.</p></details>
+<details id="q-windows"><summary>Windows bloque sans me laisser le choix</summary><p>C’est sans doute le « Contrôle intelligent des applications » de Windows 11. Il ne permet pas de faire une exception pour une seule appli. Ne coupe rien : écris-nous, on cherche une solution avec toi.</p></details>
+<details id="q-mac"><summary>Mon Mac dit « Impossible d’ouvrir l’application »</summary><p>Mets l’appli à la corbeille et télécharge-la à nouveau depuis cette page, avec Safari ou Chrome. Vérifie aussi que tu as choisi le bon bouton pour ton macOS. Si le message revient, ne force rien : envoie-nous une photo avec ton numéro de macOS.</p></details>
+<details><summary>L’appli dit « Ça n’a pas marché » ou que la bêta est réservée</summary><p>Il faut d’abord cliquer sur « Je veux tester » sur la page indiquée dans notre premier mail, puis entrer avec cette même adresse. Pas encore inscrit ? Laisse ton adresse sur <a href="/">lebureauducoach.fr</a>.</p></details>
+<details><summary>Je ne reçois pas le code</summary><p>Attends une minute et regarde dans les indésirables. Vérifie ton adresse. Puis clique sur « Renvoyer un code ». Seul le dernier code compte. Toujours rien ? Écris à <a href="mailto:contact@lebureauducoach.fr">contact@lebureauducoach.fr</a>.</p></details>
+<details><summary>Est-ce que je peux perdre mon travail ?</summary><p>Il est enregistré dans ton compte, en ligne. Sans internet, il reste sur ton ordinateur et part au retour du réseau. Pour avoir aussi ta copie, clique de temps en temps sur « Sauvegarder », dans le menu de gauche sous « Réglages ».</p></details>
+<details><summary>J’ai déjà installé une version avant</summary><p>Ferme l’appli, puis installe celle-ci par-dessus. Sur Mac, choisis « Remplacer ». Entre avec la même adresse mail : tu retrouves ton travail.</p></details>
+<details><summary>Que devient mon travail après la bêta ?</summary><p>Tu le gardes : ton compte et ton travail restent les mêmes. La bêta n’entame pas ton essai gratuit de 15 jours. Il commence le 18 janvier, jour du lancement.</p></details>
+<details><summary>J’avais déjà la version « Essai »</summary><p>Ce sont deux applis séparées. Dans l’ancienne, va dans « Sauvegardes » et enregistre ton fichier. Dans la nouvelle, entre avec ton code, puis clique sur « J’ai déjà une sauvegarde » sur l’écran « Bienvenue, coach ».</p></details>
+</div></div></section>
+</main>
+<footer><div class="w">Un souci ? Écris à <a href="mailto:contact@lebureauducoach.fr">contact@lebureauducoach.fr</a> · <a href="/confidentialite/">Confidentialité</a> · <a href="/#ment">Mentions légales</a></div></footer>
+<script>
+{
+/* un lien vide affiche « Le lien arrive bientôt » */
+const LIENS={windows:'https://github.com/Maxrogg/bureau-du-coach-telechargements/releases/download/v0.3.13/Bureau-du-Coach-Windows-0.3.13.exe',mac:'https://github.com/Maxrogg/bureau-du-coach-telechargements/releases/download/v0.3.13/Bureau-du-Coach-Mac-0.3.13.zip',vieux:'https://github.com/Maxrogg/bureau-du-coach-telechargements/releases/download/v0.3.13/Bureau-du-Coach-Mac-macOS-11-et-plus-0.3.13.zip'};
+const $=i=>document.getElementById(i),ua=navigator.userAgent;
+for(const a of document.querySelectorAll('[data-l]')){const u=LIENS[a.dataset.l];if(u)a.href=u;else a.querySelector('small').textContent='Le lien arrive bientôt';}
+const tel=/Android|iPhone|iPad/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1);document.body.classList.toggle('surtel',tel);$('choix').hidden=false;
+const voir=o=>{for(const k of['windows','mac','telephone']){$('s-'+k).hidden=k!==o;if($('q-'+k))$('q-'+k).hidden=k!==o;if($('q2-'+k))$('q2-'+k).hidden=k!==o;$('b-'+k).setAttribute('aria-pressed',k===o);}};
+for(const k of['windows','mac','telephone'])$('b-'+k).onclick=()=>voir(k);
+const lu=()=>{const h=location.hash.slice(1);voir(['windows','mac','telephone'].includes(h)?h:tel?'telephone':/Mac OS X/.test(ua)?'mac':'windows');};
+addEventListener('hashchange',lu);lu();
+}
+</script></body></html>
