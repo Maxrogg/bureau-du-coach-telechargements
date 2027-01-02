@@ -1,0 +1,11 @@
+| Fichier | Paquet | Version | Licence |
+|---|---|---|---|
+| pdf.min.js, pdf.worker.min.js | pdfjs-dist | 3.11.174 | Apache-2.0 |
+| mammoth.browser.min.js | mammoth | 1.13.1 | BSD-2-Clause |
+| xlsx.full.min.js | xlsx | 0.20.3 | Apache-2.0 |
+| jspdf.umd.min.js | jspdf | 4.2.1 | MIT |
+| supabase.js | @supabase/supabase-js | 2.121.0 | MIT |
+| polices/ | @fontsource/barlow, @fontsource/barlow-condensed | | OFL-1.1 |
+| polices/anton.woff2 | Anton, de Vernon Adams | | OFL-1.1 |
+| vente/ | nos captures de l'appli, saison inventée | | à nous |
+| polices-pdf.js | les mêmes, pour les PDF, fabriqué par `outils/polices-pdf.py` | | OFL-1.1 |

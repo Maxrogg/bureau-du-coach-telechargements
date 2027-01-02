@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' data: https://rrnlciitzspisdgoccdx.supabase.co wss://rrnlciitzspisdgoccdx.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'; frame-src 'self' https://lebureauducoach.fr">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Bureau du Coach</title>
+<link rel="stylesheet" href="css/polices.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/board.css">
+<link rel="stylesheet" href="css/biblio.css">
+<link rel="stylesheet" href="css/methodo.css">
+<link rel="stylesheet" href="css/fil.css">
+<link rel="stylesheet" href="css/accueil.css">
+<link rel="stylesheet" href="css/effectif.css">
+<link rel="stylesheet" href="css/ateliers.css">
+<link rel="stylesheet" href="css/club.css">
+<link rel="stylesheet" href="css/abonnement.css"><link rel="stylesheet" href="css/patron.css"><link rel="stylesheet" href="css/gratuit.css"><link rel="stylesheet" href="css/projet-club.css"><link rel="stylesheet" href="css/club-rt.css"><link rel="stylesheet" href="css/espace.css">
+<link rel="stylesheet" href="css/convocation.css"><link rel="stylesheet" href="css/absences-lien.css"><link rel="stylesheet" href="css/presences.css"><link rel="stylesheet" href="css/agenda.css"><link rel="stylesheet" href="css/tableau.css"><link rel="stylesheet" href="css/buts.css">
+<link rel="stylesheet" href="css/tutos.css">
+<link rel="stylesheet" href="css/horsligne.css">
+<link rel="stylesheet" href="css/stats.css">
+<link rel="stylesheet" href="css/leger.css">
+<link rel="stylesheet" href="css/seance.css">
+<link rel="stylesheet" href="css/duo.css"><link rel="stylesheet" href="css/seance-lien.css"><link rel="stylesheet" href="css/lien-agenda.css">
+<link rel="stylesheet" href="css/match.css">
+<link rel="stylesheet" href="css/semaine.css">
+<link rel="stylesheet" href="css/causerie.css">
+<link rel="stylesheet" href="css/saison.css">
+<link rel="stylesheet" href="css/rangement.css"><link rel="stylesheet" href="css/importer.css"><link rel="stylesheet" href="css/calendrier-fff.css"><link rel="stylesheet" href="css/cadre.css">
+<link rel="stylesheet" href="css/tablette.css"><link rel="stylesheet" href="css/menu.css"><link rel="stylesheet" href="css/nouveautes.css">
+<link rel="manifest" href="appli.webmanifest">
+<link rel="icon" href="icones/icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<meta name="apple-mobile-web-app-title" content="Bureau Coach">
+<meta name="theme-color" content="#121210">
+</head>
+<body>
+<div class="shell">
+<aside class="side-nav" aria-label="Navigation">
+ <a class="brand" href="#accueil"><span class="ini" aria-hidden="true"></span><div><b>Le Bureau du Coach</b><small></small></div></a>
+ <div class="teamseg" data-team role="group" aria-label="Équipe"></div>
+ <nav id="snav"></nav>
+ <div class="side-foot">
+  <button type="button" class="navg" data-gr="Réglages">Réglages</button><div class="nvg" hidden><a class="btn sm" href="#importer" data-nav="importer">Importer mes documents</a><button class="btn sm" id="install" hidden>Installer sur l’ordinateur</button><a class="btn sm" href="#club" data-nav="club" id="clubbtn">Mon club</a><button class="btn sm" id="txtbtn" type="button" data-fait="textes">Renommer les textes</button><a class="btn sm" href="#sauvegarde" data-nav="sauvegarde" id="bakbtn">Sauvegardes</a></div>
+  <button type="button" class="navg" data-gr="Aide">Aide</button><div class="nvg" hidden><button class="btn sm" type="button" data-tutos>Aide et tutos</button><button type="button" class="tu-q side-q" data-tuto-page aria-label="Comment marche cette page ?"><b aria-hidden="true">?</b><span>Aide sur cette page</span></button></div>
+  <button class="btn sm" id="avisbtn" type="button" data-fait="avis">Donner mon avis</button>
+  <button class="btn sm rplus" type="button" data-fait="plus">Plus</button><button type="button" class="syncst" data-s="ok" data-fait="sync"><i aria-hidden="true"></i><b>…</b></button></div>
+</aside>
+<div class="main">
+ <header class="mtop"><button type="button" class="mretour" id="mretour" data-fait="retour" aria-label="Revenir à la page d’avant" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="ini" aria-hidden="true"></span><b id="mtitle">Le Bureau du Coach</b><button type="button" class="syncst sm" data-s="ok" data-fait="sync" aria-label="État de la synchronisation"><i aria-hidden="true"></i><b></b></button><div class="teamseg" data-team role="group" aria-label="Équipe"></div><button type="button" class="mavis" data-fait="avis" aria-label="Donner mon avis">Avis</button><button type="button" class="tu-q" data-tuto-page aria-label="Comment marche cette page ?"><b aria-hidden="true">?</b><span>Comment ça marche ?</span></button></header>
+ <p class="msg" id="loadmsg" role="status">Ouverture du bureau…</p>
+ <main>
+ <div class="view on" id="v-accueil"></div>
+ <div class="view" id="v-jeu"></div>
+ <div class="view" id="v-exos"></div>
+ <div class="view" id="v-matchs"></div>
+ <div class="view" id="v-effectif"></div>
+ <div class="view" id="v-saison"></div>
+ <div class="view" id="v-stats"></div>
+ <div class="view" id="v-methodo"></div>
+ <div class="view" id="v-sauvegarde"></div>
+ <div class="view" id="v-importer"></div>
+ <div class="view" id="v-causeries"></div>
+ <div class="view" id="v-seances"></div>
+ <div class="view" id="v-club"></div>
+ <div class="view" id="v-rt"></div>
+ <div class="view" id="v-espace"></div>
+ <div class="view" id="v-admin"></div>
+ </main>
+ <nav class="mbar" id="mbar" aria-label="Navigation"></nav>
+</div>
+</div>
+<script src="js/exemple.js"></script><script src="js/pannes.js"></script>
+<script src="js/config.js"></script>
+<script src="js/fusion.js"></script>
+<script src="js/horsligne.js"></script>
+<script src="js/contrat.js"></script>
+<script src="js/plateforme.js"></script>
+<script src="js/accords.js"></script><script src="js/profil.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/mise.js"></script>
+<script src="js/board.js"></script>
+<script src="js/app.js"></script><script src="js/socle.js"></script><script src="js/cadre.js"></script>
+<script src="js/lexique.js"></script>
+<script src="js/blocs.js"></script>
+<script src="js/choix.js"></script>
+<script src="js/dossiers.js"></script>
+<script src="js/rangement.js"></script>
+<script src="js/groupe.js"></script><script src="js/absences-lien.js"></script><script src="js/presences.js"></script>
+<script src="js/moities.js"></script>
+<script src="js/quivaou.js"></script>
+<script src="js/fiches-base.js"></script>
+<script src="js/fiche-import.js"></script>
+<script src="js/fiches.js"></script>
+<script src="js/fiche.js"></script>
+<script src="js/studio.js"></script>
+<script src="js/film.js"></script>
+<script src="js/jeu.js"></script>
+<script src="js/brouillons.js"></script>
+<script src="js/causerie.js"></script>
+<script src="js/fil.js"></script>
+<script src="js/roles-staff.js"></script><script src="js/seance-lien.js"></script><script src="js/seance.js"></script><script src="js/seances-rangees.js"></script>
+<script src="js/exos.js"></script>
+<script src="js/catalogue.js"></script>
+<script src="js/effectif.js"></script>
+<script src="js/convocation.js"></script>
+<script src="js/equipes-match.js"></script>
+<script src="js/match.js"></script>
+<script src="js/adversaire.js"></script>
+<script src="js/calendrier.js"></script><script src="js/fff-lire.js"></script><script src="js/calendrier-fff.js"></script>
+<script src="js/saison.js"></script>
+<script src="js/stats.js"></script><script src="js/stats-plus.js"></script><script src="js/tableau.js"></script>
+<script src="js/morpho.js"></script>
+<script src="js/agenda.js"></script><script src="js/planif.js"></script>
+<script src="js/methodo.js"></script>
+<script src="js/visite.js"></script><script src="js/home.js"></script>
+<script src="js/fiche-pdf.js"></script><script src="js/pdf.js"></script>
+<script src="js/dossier.js"></script>
+<script src="js/sauvegarde.js"></script>
+<script src="js/textes.js"></script>
+<script src="js/staff.js"></script>
+<script src="js/donnees.js"></script>
+<script src="js/abonnement.js"></script><script src="js/cles-offertes.js"></script><script src="js/patron.js"></script><script src="js/gratuit.js"></script>
+<script src="js/compte.js"></script>
+<script src="js/prets.js"></script><script src="js/coachs.js"></script><script src="js/reprise.js"></script>
+<script src="js/rt.js"></script><script src="js/projet-club.js"></script><script src="js/club-rt.js"></script><script src="js/espace.js"></script>
+<script src="js/club.js"></script><script src="js/lien-agenda.js"></script>
+<script src="js/import-lire.js"></script><script src="js/import-ranger.js"></script><script src="js/import-grilles.js"></script>
+<script src="js/import-seances.js"></script><script src="js/import-fichier.js"></script><script src="js/importer.js"></script>
+<script src="js/tutos.js"></script>
+<script src="js/tutos-demarrer.js"></script><script src="js/tutos-semaine.js"></script><script src="js/tutos-match.js"></script><script src="js/tutos-suivi.js"></script><script src="js/tutos-plus.js"></script>
+<script src="js/nouveautes.js"></script><script src="js/synchro.js"></script>
+<script src="js/ouverture.js"></script>
+</body>
+</html>
