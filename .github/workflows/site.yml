@@ -1,13 +1,12 @@
 # Le site lebureauducoach.fr et la version téléphone suivent toutes seules.
 # - Une version est publiée : le téléphone préparé (branche « pret ») et les liens passent à cette version.
-# - site/ change sur main : le site est remis en ligne tel quel.
+# - main change : le site est remis en ligne tel quel.
 # - Rattrapage à la main : envoyer la branche suivre/0.3.17 (même contenu que « pret »).
 name: Site et téléphone
 on:
   release: { types: [published] }
   push:
     branches: [main, 'suivre/**']
-    paths: ['site/**', 'pret/**']
 permissions: { contents: write }
 concurrency: { group: site, cancel-in-progress: false }
 jobs:
