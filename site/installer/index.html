@@ -124,7 +124,7 @@ details{border-top:3px solid var(--n);padding:4px 0}details:last-child{border-bo
 <script>
 {
 /* un lien vide affiche « Le lien arrive bientôt » */
-const LIENS={windows:'https://github.com/Maxrogg/bureau-du-coach-telechargements/releases/download/v0.3.13/Bureau-du-Coach-Windows-0.3.13.exe',mac:'https://github.com/Maxrogg/bureau-du-coach-telechargements/releases/download/v0.3.13/Bureau-du-Coach-Mac-0.3.13.zip',vieux:'https://github.com/Maxrogg/bureau-du-coach-telechargements/releases/download/v0.3.13/Bureau-du-Coach-Mac-macOS-11-et-plus-0.3.13.zip'};
+const LIENS={windows:'https://github.com/Maxrogg/bureau-du-coach-telechargements/releases/download/v0.3.16/Bureau-du-Coach-Windows-0.3.16.exe',mac:'https://github.com/Maxrogg/bureau-du-coach-telechargements/releases/download/v0.3.16/Bureau-du-Coach-Mac-0.3.16.zip',vieux:'https://github.com/Maxrogg/bureau-du-coach-telechargements/releases/download/v0.3.16/Bureau-du-Coach-Mac-macOS-11-et-plus-0.3.16.zip'};
 const $=i=>document.getElementById(i),ua=navigator.userAgent;
 for(const a of document.querySelectorAll('[data-l]')){const u=LIENS[a.dataset.l];if(u)a.href=u;else a.querySelector('small').textContent='Le lien arrive bientôt';}
 const tel=/Android|iPhone|iPad/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1);document.body.classList.toggle('surtel',tel);$('choix').hidden=false;
